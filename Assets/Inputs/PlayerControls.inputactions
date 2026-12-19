@@ -42,7 +42,7 @@
                     "id": "d7086ae2-bcf4-420d-ad9d-26e598d647b7",
                     "expectedControlType": "Vector2",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold(duration=0.05)",
                     "initialStateCheck": true,
                     "priority": 0
                 }

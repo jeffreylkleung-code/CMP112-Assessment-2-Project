@@ -4,38 +4,61 @@ public class Weapon : MonoBehaviour
 {
 
     /// Weapon Values
-    public float Damage;
-    public float useCooldown;
-    public float attackRange;
-
-    // Weapon slot
-    public enum WeaponSlot{ MAINHAND, OFFHAND, NONE }
-    public WeaponSlot weaponSlot = WeaponSlot.NONE;
+    float Damage;
+    bool dealDamage;
+    float launchStrength;
 
     // Dealing damage
     IDamageable damageableTarget;
 
-    private PlayerController playerController;
+    // launching the player;
+    bool launchPlayer; // make sure that it doesnt launch the player multiple times
 
-    void Start()
+
+    private PlayerController playerController;
+    private WeaponController weaponController;
+
+    private void OnEnable()
     {
-        playerController = GetComponentInParent<PlayerController>(); 
+        launchPlayer = false; 
+        playerController = GetComponentInParent<PlayerController>();
+        weaponController = GetComponentInParent<WeaponController>();
+        dealDamage = weaponController.dealDamage;
+        Damage = weaponController.Damage;
+        launchStrength = weaponController.launchStrength;
+        
     }
 
-    // deal damage on trigger
+
+    // it can only launch the player once per use with launchPlayer bool
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag(playerController.damageableTag))
+        // deal damage if hit enemy; and launch player
+        if (dealDamage && collision.gameObject.CompareTag(playerController.damageableTag))
         {
-
             if (collision.gameObject.TryGetComponent(out IDamageable i))
             {
                 damageableTarget = collision.gameObject.GetComponent<IDamageable>();
 
                 damageableTarget.Damage(Damage);
+
+                if (!launchPlayer)
+                {
+                    launchPlayer = true;
+                    //playerController.launchPlayer(transform.rotation.z, launchStrength);
+                    weaponController.launch();
+                }
+            }
+        }
+        // if hit the map; launch player
+        if (collision.gameObject.CompareTag("Map"))
+        {
+            if (!launchPlayer)
+            {
+                launchPlayer = true;
+                weaponController.launch();
+
             }
         }
     }
-
-
 }
