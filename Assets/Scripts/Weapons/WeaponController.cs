@@ -13,7 +13,7 @@ public class WeaponController : MonoBehaviour
     private Vector2 swordDirection; // MAKE PRIVATE
 
     public float useCooldown; // cooldown between each weapon use
-    private float useCooldown_Count;  // MAKE PRIVATE
+    [SerializeField] private float useCooldown_Count;  // MAKE PRIVATE
     public float useDuration; // How long the weapon will be used for between each use
     private float useDuration_Count; // MAKE PRIVATE
     public float attackRange; // how far the sword attacks
@@ -25,10 +25,15 @@ public class WeaponController : MonoBehaviour
     // audio
     SfxPlayer sfxPlayer;
 
+    // GUI
+    public RectTransform WeaponUI; // attach weapon GUI for cooldowns
+    WeaponGUI weaponGUI;
+
     private void Start()
     {
         player = followObject.GetComponent<PlayerController>();
         sfxPlayer = player.gameObject.GetComponentInChildren<SfxPlayer>();
+        weaponGUI = WeaponUI.GetComponent<WeaponGUI>();
         weapon = GetComponentInChildren<Weapon>(true); // make sure only 1 sword body as child; true also checks inactive objects
     }
 
@@ -40,12 +45,17 @@ public class WeaponController : MonoBehaviour
         if (!isAttacking && useCooldown_Count <= useCooldown)
         {
             useCooldown_Count += (1 * Time.deltaTime);
+            weaponGUI.updateGUI();
 
         }
         else if (isAttacking)
         {
             attack();
+            weaponGUI.updateGUI();
         }
+
+
+
     }
 
     // Attack idea:
@@ -120,6 +130,19 @@ public class WeaponController : MonoBehaviour
         player.launchPlayer(swordDirection, launchStrength);
     }
 
+    public float getCurrentUseCooldown()
+    {
+        return useCooldown_Count;
+    }
 
+    public float getMaxUseCooldown()
+    {
+        return useCooldown;
+    }
+
+    public bool getIsAttacking()
+    {
+        return isAttacking;
+    }
 
 }

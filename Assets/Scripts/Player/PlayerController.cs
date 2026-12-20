@@ -9,12 +9,17 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     // Health & damage
     public float Health;
+    public float MaxHealth;
     private bool isHit = false; // MAKE PRIVATE
     public float iFrames_Cooldown; // invincibility frames; ensure doesn't get hit multiple times per frame
     private float iFrames_count; // MAKE PRIVATE
 
     public string damageableTag; // What object with the specified tag the player can damage
 
+    public RectTransform healthGUI; // update health guis
+    HPGUI hpgui;
+
+    // mouse and weapon calculations
     private Vector2 ScreenMousePos; // mouse position based on the screens area // MAKE PRIVATE
     private Vector2 WorldMousePos; // mouse position based on the world position // MAKE PRIVATE
     private float AngleMousePos; // angle between mouse pos and self // MAKE PRIVATE
@@ -37,6 +42,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     void Start()
     {
         rb = gameObject.GetComponent<Rigidbody2D>();
+        hpgui = healthGUI.GetComponent<HPGUI>();
 
         // equipping the mainHand and offHand weapon
         weapons = GetComponentsInChildren<WeaponController>(); // get all weapons stored
@@ -55,7 +61,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
 
 
-
+        hpgui.updateHealthGUI(); // update the hp gui
     }
 
     // Update is called once per frame
@@ -81,6 +87,8 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void Damage(float damageTaken)
     {
+        hpgui.updateHealthGUI();
+
         if (!isHit)
         {
             Health -= damageTaken;
@@ -188,5 +196,14 @@ public class PlayerController : MonoBehaviour, IDamageable
         return MovementDirection;
     }
 
+    public float getHealth()
+    {
+        return Health;
+    }
+    
+    public float getMaxHealth()
+    {
+        return MaxHealth;
+    }
 
 }
