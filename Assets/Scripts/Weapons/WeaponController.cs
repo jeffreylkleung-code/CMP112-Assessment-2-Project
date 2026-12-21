@@ -77,7 +77,7 @@ public class WeaponController : MonoBehaviour
         }
     }
 
-    // overload function: 
+    // overload function: for wasd
     public void useWeapon(Vector2 attackDirection)
     {
         if (!isAttacking && useCooldown_Count > useCooldown) // ensure it cannot spam attacks
@@ -125,6 +125,7 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    // called by weapon; takes direction and strength and calls player launch
     public void launch()
     {
         player.launchPlayer(swordDirection, launchStrength);

@@ -4263,6 +4263,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4793321595384950271, guid: 34401b30d021b1543953a6f5e3b2f53a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6006547346223242468, guid: 34401b30d021b1543953a6f5e3b2f53a, type: 3}
+      propertyPath: m_CompositeOperation
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6853775730941604434, guid: 34401b30d021b1543953a6f5e3b2f53a, type: 3}
       propertyPath: healthGUI
       value: 

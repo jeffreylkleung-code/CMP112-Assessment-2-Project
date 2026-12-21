@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c068610b39103e4ab055b011a145f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayButton
-  enterScene: Testing Plane
+  enterScene: Main Game
 --- !u!4 &525116775
 Transform:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Main Menu.unity
     guid: bc9760ca57a7e26418719efe46477ddd
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Testing Plane.unity
     guid: 999243b10476ef1488246ac96349930d
   - enabled: 1
