@@ -936,7 +936,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Health: 50
   MaxHealth: 50
-  iFrames_Cooldown: 0.5
+  iFrames_Cooldown: 1
   damageableTag: Enemy
   healthGUI: {fileID: 0}
 --- !u!114 &3975785868658128386

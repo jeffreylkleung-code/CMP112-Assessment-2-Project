@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 public class PlayerController : MonoBehaviour, IDamageable
 {
 
@@ -82,7 +83,7 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void Kill()
     {
-        
+        // Insert player death
     }
 
     public void Damage(float damageTaken)
