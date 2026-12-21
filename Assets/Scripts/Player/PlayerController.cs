@@ -83,7 +83,8 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void Kill()
     {
-        // Insert player death
+        Scene activeScene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(activeScene.name);
     }
 
     public void Damage(float damageTaken)
