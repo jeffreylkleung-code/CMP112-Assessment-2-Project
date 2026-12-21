@@ -4280,6 +4280,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8457843141316298117, guid: 34401b30d021b1543953a6f5e3b2f53a, type: 3}
+      propertyPath: lowPitchRange
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8457843141316298117, guid: 34401b30d021b1543953a6f5e3b2f53a, type: 3}
       propertyPath: highPitchRange
       value: 1.75
       objectReference: {fileID: 0}
