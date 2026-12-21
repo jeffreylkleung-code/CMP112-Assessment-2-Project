@@ -33,6 +33,7 @@ public class Weapon : MonoBehaviour
     // it can only launch the player once per use with launchPlayer bool
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        
         // deal damage if hit enemy; and launch player
         if (dealDamage && collision.gameObject.CompareTag(playerController.damageableTag))
         {

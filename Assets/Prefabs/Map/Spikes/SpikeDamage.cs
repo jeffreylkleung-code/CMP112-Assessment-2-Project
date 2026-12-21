@@ -22,8 +22,6 @@ public class SpikeDamage : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-
-        Debug.Log(collision.gameObject.name);
         
         if (collision.gameObject.TryGetComponent(out IDamageable i))
         {

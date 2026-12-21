@@ -15,7 +15,7 @@ public class HPGUI : MonoBehaviour
     float width;
     float height;
 
-    void Start()
+    void Awake()
     {
         RT = GetComponent<RectTransform>();
         playerController = player.GetComponent<PlayerController>();
